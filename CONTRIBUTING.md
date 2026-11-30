@@ -25,6 +25,9 @@ GOV_PORT=47900 GOV_DATA_DIR=/tmp/gov-dev node daemon/dist/main.js
 GOV_PORT=47900 GOV_DATA_DIR=/tmp/gov-dev build/Governor.app/Contents/MacOS/Governor
 ```
 
+Work on the UI without a daemon: `app/.build/debug/Governor --demo` shows a fictional Mac. After UI changes,
+refresh the README images with `scripts/screenshots.sh`.
+
 ## Guidelines
 
 - **Tests with every change.** Parsers and decisions are pure functions with fixtures (`daemon/test/fixtures`,

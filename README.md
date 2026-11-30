@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/runs-100%25%20local-green.svg" alt="Runs locally">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/workspaces.png" width="900" alt="Workspaces: every git worktree with its Claude sessions, servers, containers, tests, memory and disk">
+</p>
+
 ---
 
 Running five Claude Code sessions, three dev servers, Docker test databases and a browser full of tabs on a 16 GB
@@ -36,7 +40,28 @@ running, where it came from and what it costs** — so you can stop, sleep, quit
 | **Command palette** | <kbd>⌃⌥G</kbd> from anywhere: type a port, app, repo, branch or tab title and press ↩. |
 | **`gov` CLI** | Everything from a terminal — and usable by agents themselves. |
 
-> Screenshots: see the app's **Guide** (the **?** button) for a tour of every screen.
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/sessions.png" alt="Sessions"><br><sub><b>Sessions</b> — every Claude Code session by app and repo: context %, subagents, cost, plan limits, /compact hints</sub></td>
+    <td width="50%"><img src="docs/screenshots/servers.png" alt="Servers"><br><sub><b>Servers</b> — what listens on which port, with repo, branch and the window it runs in</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/overview.png" alt="Overview"><br><sub><b>Overview</b> — memory pressure, where the RAM goes, the queue</sub></td>
+    <td><img src="docs/screenshots/disk.png" alt="Disk"><br><sub><b>Disk</b> — stale dependency folders, tool caches, old Node versions, Claude transcripts</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/apps.png" alt="Apps"><br><sub><b>Apps</b> — top apps with Quit / Force Quit, browser tabs per site</sub></td>
+    <td><img src="docs/screenshots/queue.png" alt="Queue"><br><sub><b>Queue</b> — heavy commands waiting for memory</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/palette.png" alt="Command palette"><br><sub><b>⌃⌥G</b> — the command palette, from anywhere</sub></td>
+    <td align="center"><img src="docs/screenshots/menubar.png" width="300" alt="Menu bar"><br><sub><b>Menu bar</b> — the essentials without opening a window</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots use the app's built-in demo data (`Governor --demo`); regenerate them with `scripts/screenshots.sh`.</sub>
 
 ## Requirements
 

@@ -11,7 +11,7 @@ struct MenuBarLabel: View {
             // `open Governor.app --args --show-window` opens the main window at launch.
             guard !didHandleLaunch else { return }
             didHandleLaunch = true
-            if CommandLine.arguments.contains("--show-window") { openWindow(id: "main") }
+            if CommandLine.arguments.contains("--show-window") || ScreenCapture.outputDir != nil { openWindow(id: "main") }
         }
     }
 

@@ -8,10 +8,13 @@ struct GovernorApp: App {
     @State private var notifier: Notifier
 
     init() {
-        let store = Store(api: HTTPGovernorAPI())
+        // --demo: a fictional Mac (no daemon needed) — for screenshots and UI work. --capture <dir> implies it.
+        let demo = CommandLine.arguments.contains("--demo") || ScreenCapture.outputDir != nil
+        let store = Store(api: demo ? DemoGovernorAPI() : HTTPGovernorAPI())
         store.start()
         let notifier = Notifier(store: store)
-        notifier.start()
+        if !demo { notifier.start() }
+        if let dir = ScreenCapture.outputDir { ScreenCapture.run(store: store, into: dir) }
         PaletteController.shared.install(store: store)
         DockPolicy.start()
         _store = State(initialValue: store)
@@ -49,6 +52,9 @@ struct MainWindow: View {
         content
             // In the Dock and ⌘-Tab while the window is open; menu-bar only once it's closed.
             .onAppear { DockPolicy.windowOpened() }
+            .onReceive(NotificationCenter.default.publisher(for: ScreenCapture.selectSection)) { note in
+                if let raw = note.object as? String, let s = Section(rawValue: raw) { selection = s }
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { guideFocus = selection == .guide ? nil : selection; selection = .guide } label: {
