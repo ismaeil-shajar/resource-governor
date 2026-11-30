@@ -13,7 +13,7 @@ extension AppearanceMode {
     }
 
     /// Sets the whole app (window chrome, menus, popover) to this look.
-    func apply() {
+    @MainActor func apply() {
         // NSApplication.shared, not NSApp: NSApp is still nil in App.init.
         NSApplication.shared.appearance = switch self {
         case .dark: NSAppearance(named: .darkAqua)
