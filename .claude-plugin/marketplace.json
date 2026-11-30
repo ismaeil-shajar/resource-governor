@@ -1,0 +1,13 @@
+{
+  "name": "resource-governor",
+  "owner": {
+    "name": "Resource Governor"
+  },
+  "plugins": [
+    {
+      "name": "governor",
+      "source": "./claude-plugin",
+      "description": "Queue heavy agent commands by memory pressure"
+    }
+  ]
+}

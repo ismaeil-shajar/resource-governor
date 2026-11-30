@@ -1,0 +1,8 @@
+p100
+fcwd
+n/Users/u/orca/workspaces/svc/checkout-base
+p200
+fcwd
+n/Users/u/projects/svc
+p300
+fcwd

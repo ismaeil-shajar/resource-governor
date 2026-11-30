@@ -1,0 +1,84 @@
+{
+ "ts": 1795937558244,
+ "totalRamMB": 18432,
+ "pressure": "normal",
+ "swapUsedMB": 0,
+ "swapTotalMB": 0,
+ "freeMB": 653.953125,
+ "compressorMB": 2783.09375,
+ "usedMB": 11527.328125,
+ "families": [
+  {
+   "family": "other",
+   "processCount": 750,
+   "footprintMB": 7275.01171875
+  },
+  {
+   "family": "vscode",
+   "processCount": 16,
+   "footprintMB": 1583.0791015625
+  },
+  {
+   "family": "browsers",
+   "processCount": 13,
+   "footprintMB": 1479.65625
+  },
+  {
+   "family": "orca",
+   "processCount": 9,
+   "footprintMB": 738.501953125
+  },
+  {
+   "family": "claude-cli",
+   "processCount": 1,
+   "footprintMB": 411
+  },
+  {
+   "family": "claude-vscode",
+   "processCount": 1,
+   "footprintMB": 214
+  },
+  {
+   "family": "tests",
+   "processCount": 0,
+   "footprintMB": 0
+  },
+  {
+   "family": "mcp",
+   "processCount": 0,
+   "footprintMB": 0
+  },
+  {
+   "family": "docker",
+   "processCount": 0,
+   "footprintMB": 0
+  }
+ ],
+ "top": [
+  {
+   "pid": 418,
+   "ppid": 1,
+   "footprintMB": 730,
+   "compressedMB": 93,
+   "args": "/redacted/WindowServer",
+   "family": "other"
+  },
+  {
+   "pid": 5750,
+   "ppid": 5735,
+   "footprintMB": 465,
+   "compressedMB": 40,
+   "args": "/redacted/plugin-container",
+   "family": "browsers"
+  },
+  {
+   "pid": 5794,
+   "ppid": 936,
+   "footprintMB": 411,
+   "compressedMB": 12,
+   "args": "/redacted/claude",
+   "family": "claude-cli"
+  }
+ ],
+ "claudeSessions": 2
+}

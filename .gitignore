@@ -1,0 +1,12 @@
+node_modules
+dist
+.build
+build
+.superpowers/
+.env
+.env.*
+.DS_Store
+web-ext-artifacts/
+browser-extension/dist/
+.claude/settings.local.json
+*.xpi

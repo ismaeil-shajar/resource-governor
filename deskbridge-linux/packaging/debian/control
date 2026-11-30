@@ -1,0 +1,12 @@
+Package: deskbridge
+Version: 1.1.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8), openssh-server, xclip, wl-clipboard, xdg-utils
+Recommends: avahi-daemon
+Maintainer: DeskBridge <noreply@localhost>
+Description: Linux side of DeskBridge for Resource Governor (Mac)
+ Linux side of DeskBridge: shares the clipboard and links with a Mac and lets
+ the Mac use this machine's files, VS Code server and VPN connection through a
+ single SSH connection.

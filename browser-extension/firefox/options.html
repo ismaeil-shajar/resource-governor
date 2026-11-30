@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Governor Tabs</title>
+<style>
+  body { font: 14px -apple-system, system-ui, sans-serif; margin: 20px; max-width: 520px; color: #222; }
+  @media (prefers-color-scheme: dark) { body { background: #1e1e22; color: #e8e8ec; } input { background: #2a2a30; color: inherit; } }
+  input { width: 100%; padding: 8px; font: 13px ui-monospace, monospace; border: 1px solid #888; border-radius: 6px; box-sizing: border-box; }
+  button { margin-top: 10px; padding: 6px 14px; border-radius: 6px; }
+  .ok { color: #2e9e5b } .bad { color: #d9534f } .warn { color: #d99a1e } p.hint { color: #888; font-size: 12px }
+</style></head>
+<body>
+  <h2>Governor Tabs</h2>
+  <p>Paste the browser key from <b>Resource Governor → Apps → Browsers → Copy browser key</b>.</p>
+  <input id="key" placeholder="64-character key" autocomplete="off">
+  <button id="save">Save</button>
+  <p id="status"></p>
+  <p class="hint">Sends only each tab's site, container and state to your own Mac (127.0.0.1) — never full URLs.
+  Idle tabs are put to sleep (not closed); they reload when you click them.</p>
+  <script src="options.js"></script>
+</body></html>

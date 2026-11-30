@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Resource Governor</title>
+  <!-- Original mark: a gauge (memory pressure, amber = the limit) over a queue of jobs. Free to use with the project. -->
+  <defs>
+    <linearGradient id="bg" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#1a295c"/>
+      <stop offset="1" stop-color="#128c9e"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g fill="none" stroke-width="58" stroke-linecap="round">
+    <path d="M299.8 670.5 A245 245 0 0 1 308.9 411.0" stroke="#ffffff"/>
+    <path d="M382.2 340.2 A245 245 0 0 1 641.8 340.2" stroke="#ffffff"/>
+    <path d="M715.1 411.0 A245 245 0 0 1 724.2 670.5" stroke="#ffb547"/>
+  </g>
+  <line x1="512" y1="548" x2="634.1" y2="402.5" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="512" cy="548" r="48" fill="#ffffff"/>
+  <rect x="342" y="826" width="150" height="26" rx="13" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="510" y="826" width="90" height="26" rx="13" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="618" y="826" width="64" height="26" rx="13" fill="#ffffff" fill-opacity="0.45"/>
+</svg>

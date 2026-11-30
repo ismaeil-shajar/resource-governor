@@ -1,0 +1,1 @@
+{"cliEngine":"kiri","testcontainersEngine":"kiri","engines":[{"id":"docker","name":"Docker Desktop","running":true,"footprintMB":520.1259765625},{"id":"kiri","name":"Kiri","running":true,"footprintMB":767}],"warning":"Docker Desktop is still using 0.5G while Kiri is active — quit it to free memory"}

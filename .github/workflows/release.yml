@@ -1,0 +1,49 @@
+name: Release
+# Push a tag like v0.2.0 → a GitHub Release with the browser add-on and the DeskBridge Linux package attached.
+# Optional repository secrets AMO_API_KEY / AMO_API_SECRET also attach a signed Firefox add-on (unlisted).
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  addon:
+    runs-on: ubuntu-latest
+    env:
+      HAS_AMO_KEYS: ${{ secrets.AMO_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: browser-extension/build.sh
+      - name: Sign Firefox add-on (if AMO keys are configured)
+        if: env.HAS_AMO_KEYS == 'true'
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          npx --yes web-ext@8 sign --channel=unlisted --source-dir browser-extension/firefox --artifacts-dir browser-extension/dist
+          for f in browser-extension/dist/*.xpi; do mv "$f" browser-extension/dist/governor-tabs-firefox-signed.xpi; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: addon
+          path: browser-extension/dist/*
+  deskbridge-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: deskbridge-linux/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deskbridge
+          path: deskbridge-linux/dist/*.deb
+  release:
+    needs: [addon, deskbridge-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          generate_release_notes: true

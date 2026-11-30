@@ -1,0 +1,6 @@
+{
+  "name": "governor",
+  "version": "0.3.0",
+  "description": "Routes heavy Bash commands through the local Resource Governor queue, and reports Claude sessions, subagents and compactions to it.",
+  "license": "MIT"
+}

@@ -1,0 +1,1 @@
+{"runs":[{"pid":12,"command":"/bin/zsh -c pnpm test","source":"orca","worktree":"checkout-base","claudePid":11,"cwd":"/o/checkout-base","repo":"billing-service","memoryMB":1365,"processCount":4},{"pid":22,"command":"node vitest run","source":"vscode","worktree":null,"claudePid":null,"cwd":"/p/web","repo":null,"memoryMB":500,"processCount":1}]}

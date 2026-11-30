@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  daemon:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: daemon/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: daemon
+      - run: pnpm exec tsc --noEmit && pnpm test
+        working-directory: daemon
+  addon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ready-to-load folders match the source
+        run: browser-extension/build.sh && git diff --exit-code -- browser-extension/chrome browser-extension/firefox
+      - run: npx --yes web-ext@8 lint --source-dir browser-extension/firefox
+  app:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+        working-directory: app
+      - run: scripts/bundle-app.sh

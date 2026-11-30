@@ -1,0 +1,212 @@
+{
+ "families": [
+  {
+   "family": "other",
+   "processCount": 555,
+   "footprintMB": 8956.5947265625,
+   "compressedMB": 6205.171875,
+   "processes": [
+    {
+     "pid": 418,
+     "ppid": 1,
+     "footprintMB": 837,
+     "compressedMB": 160,
+     "args": "/redacted/WindowServer",
+     "family": "other"
+    },
+    {
+     "pid": 54367,
+     "ppid": 54259,
+     "footprintMB": 772,
+     "compressedMB": 762,
+     "args": "/redacted/java",
+     "family": "other"
+    },
+    {
+     "pid": 54259,
+     "ppid": 1,
+     "footprintMB": 636,
+     "compressedMB": 607,
+     "args": "/redacted/java",
+     "family": "other"
+    }
+   ]
+  },
+  {
+   "family": "browsers",
+   "processCount": 20,
+   "footprintMB": 3586.703125,
+   "compressedMB": 1840.125,
+   "processes": [
+    {
+     "pid": 5745,
+     "ppid": 5735,
+     "footprintMB": 685,
+     "compressedMB": 180,
+     "args": "/redacted/Firefox",
+     "family": "browsers"
+    },
+    {
+     "pid": 35763,
+     "ppid": 5735,
+     "footprintMB": 646,
+     "compressedMB": 600,
+     "args": "/redacted/plugin-container",
+     "family": "browsers"
+    },
+    {
+     "pid": 5735,
+     "ppid": 1,
+     "footprintMB": 567,
+     "compressedMB": 308,
+     "args": "/redacted/firefox",
+     "family": "browsers"
+    }
+   ]
+  },
+  {
+   "family": "vscode",
+   "processCount": 18,
+   "footprintMB": 1747.0634765625,
+   "compressedMB": 1303.75,
+   "processes": [
+    {
+     "pid": 1262,
+     "ppid": 720,
+     "footprintMB": 406,
+     "compressedMB": 324,
+     "args": "/redacted/Visual",
+     "family": "vscode"
+    },
+    {
+     "pid": 2366,
+     "ppid": 720,
+     "footprintMB": 288,
+     "compressedMB": 247,
+     "args": "/redacted/Visual",
+     "family": "vscode"
+    },
+    {
+     "pid": 1222,
+     "ppid": 720,
+     "footprintMB": 222,
+     "compressedMB": 36,
+     "args": "/redacted/Visual",
+     "family": "vscode"
+    }
+   ]
+  },
+  {
+   "family": "claude-cli",
+   "processCount": 3,
+   "footprintMB": 1068,
+   "compressedMB": 312,
+   "processes": [
+    {
+     "pid": 19496,
+     "ppid": 19045,
+     "footprintMB": 521,
+     "compressedMB": 74,
+     "args": "/redacted/claude",
+     "family": "claude-cli"
+    },
+    {
+     "pid": 12909,
+     "ppid": 11768,
+     "footprintMB": 278,
+     "compressedMB": 109,
+     "args": "/redacted/claude",
+     "family": "claude-cli"
+    },
+    {
+     "pid": 43555,
+     "ppid": 43551,
+     "footprintMB": 269,
+     "compressedMB": 129,
+     "args": "/redacted/claude",
+     "family": "claude-cli"
+    }
+   ]
+  },
+  {
+   "family": "orca",
+   "processCount": 13,
+   "footprintMB": 942.876953125,
+   "compressedMB": 540.28125,
+   "processes": [
+    {
+     "pid": 2358,
+     "ppid": 719,
+     "footprintMB": 300,
+     "compressedMB": 183,
+     "args": "/redacted/Orca",
+     "family": "orca"
+    },
+    {
+     "pid": 719,
+     "ppid": 1,
+     "footprintMB": 275,
+     "compressedMB": 169,
+     "args": "/redacted/Orca",
+     "family": "orca"
+    },
+    {
+     "pid": 1277,
+     "ppid": 719,
+     "footprintMB": 135,
+     "compressedMB": 26,
+     "args": "/redacted/Orca",
+     "family": "orca"
+    }
+   ]
+  },
+  {
+   "family": "docker",
+   "processCount": 9,
+   "footprintMB": 504.0791015625,
+   "compressedMB": 385.640625,
+   "processes": [
+    {
+     "pid": 16603,
+     "ppid": 16584,
+     "footprintMB": 151,
+     "compressedMB": 116,
+     "args": "/redacted/com.docker.backend",
+     "family": "docker"
+    },
+    {
+     "pid": 17213,
+     "ppid": 16605,
+     "footprintMB": 97,
+     "compressedMB": 86,
+     "args": "/redacted/Docker",
+     "family": "docker"
+    },
+    {
+     "pid": 17267,
+     "ppid": 17213,
+     "footprintMB": 79,
+     "compressedMB": 76,
+     "args": "/redacted/Docker",
+     "family": "docker"
+    }
+   ]
+  },
+  {
+   "family": "claude-vscode",
+   "processCount": 1,
+   "footprintMB": 208,
+   "compressedMB": 112,
+   "processes": [
+    {
+     "pid": 3973,
+     "ppid": 2366,
+     "footprintMB": 208,
+     "compressedMB": 112,
+     "args": "/redacted/claude",
+     "family": "claude-vscode"
+    }
+   ]
+  }
+ ]
+}

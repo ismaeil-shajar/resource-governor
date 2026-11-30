@@ -1,0 +1,23 @@
+{
+  "name": "governord",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && cp dist/hook-main.js dist/hook.js dist/heavy.js dist/heavy-rules.js dist/claude-event-main.js dist/claude-report.js dist/classify.js ../claude-plugin/lib/",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "gov": "dist/cli.js"
+  },
+  "description": "governord \u2014 the Resource Governor background service and gov CLI",
+  "license": "MIT"
+}
