@@ -40,5 +40,5 @@ for attempt in 1 2 3 4 5; do
   sleep 3
 done
 rm -rf "$STAGE"
-shasum -a 256 "$DMG" | tee "$DMG.sha256"
+(cd "$(dirname "$DMG")" && shasum -a 256 "$(basename "$DMG")" | tee "$(basename "$DMG").sha256")   # verify: shasum -a 256 -c <file>.sha256
 ls -lh "$DMG"
