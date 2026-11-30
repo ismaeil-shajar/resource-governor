@@ -1,5 +1,6 @@
 name: Release
-# Push a tag like v0.2.0 → a GitHub Release with the browser add-on and the DeskBridge Linux package attached.
+# Push a tag like v0.2.0 → a GitHub Release with the macOS app (.dmg), the browser add-on and the DeskBridge
+# Linux package attached.
 # Optional repository secrets AMO_API_KEY / AMO_API_SECRET also attach a signed Firefox add-on (unlisted).
 on:
   push:
@@ -26,6 +27,23 @@ jobs:
         with:
           name: addon
           path: browser-extension/dist/*
+  dmg:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: scripts/build-dmg.sh "${GITHUB_REF_NAME}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dmg
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
   deskbridge-linux:
     runs-on: ubuntu-latest
     steps:
@@ -36,7 +54,7 @@ jobs:
           name: deskbridge
           path: deskbridge-linux/dist/*.deb
   release:
-    needs: [addon, deskbridge-linux]
+    needs: [dmg, addon, deskbridge-linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

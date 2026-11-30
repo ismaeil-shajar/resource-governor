@@ -46,6 +46,8 @@ struct MainWindow: View {
     /// The screen "?" was pressed on, so the guide opens there.
     @State private var guideFocus: Section?
     @State private var firstRunApps = false
+    /// DMG install whose background service isn't set up yet.
+    @State private var needsService = ServiceInstaller.bundledRoot != nil && !ServiceInstaller.isInstalled
     @AppStorage("askedHostApps") private var askedHostApps = false
 
     var body: some View {
@@ -67,6 +69,9 @@ struct MainWindow: View {
             .task {
                 guard !askedHostApps else { return }
                 if let h = try? await store.api.hosts(), h.selected == nil { firstRunApps = true } else { askedHostApps = true }
+            }
+            .sheet(isPresented: $needsService) {
+                ServiceSetupSheet { needsService = false }
             }
             .sheet(isPresented: $firstRunApps) {
                 HostsSetup(api: store.api) { firstRunApps = false; askedHostApps = true }

@@ -10,3 +10,4 @@ web-ext-artifacts/
 browser-extension/dist/
 .claude/settings.local.json
 *.xpi
+dist/

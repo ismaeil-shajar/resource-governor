@@ -63,6 +63,18 @@ running, where it came from and what it costs** — so you can stop, sleep, quit
 
 ## Install
 
+### Download (easiest)
+
+1. Download **`Resource-Governor-<version>.dmg`** from the [latest release](https://github.com/ismaeil-shajar/resource-governor/releases/latest).
+2. Open it and drag **Governor** to **Applications**, then open it from Applications.
+3. The first time, macOS may say it can't verify the developer (the app isn't notarized yet): open
+   **System Settings › Privacy & Security** and click **Open Anyway** — or right-click Governor › **Open**.
+4. Click **Install** in the setup window. It installs the background service for your user only (no admin password).
+
+The service runs on **Node.js 24+** — if you don't have it: `brew install node`. The setup window checks for it.
+
+### From source
+
 ```sh
 git clone https://github.com/ismaeil-shajar/resource-governor.git
 cd resource-governor
@@ -76,11 +88,12 @@ This installs, for your user only (no `sudo`):
 - **Governor.app** — the menu-bar app, in `~/Applications`
 
 Update later with `git pull && scripts/install.sh`. Remove with `scripts/uninstall.sh` (add `--purge` to delete data).
+Build your own disk image with `scripts/build-dmg.sh`.
 
 ### Connect Claude Code (recommended)
 
 ```text
-/plugin marketplace add ismaeil-shajar/resource-governor      # inside Claude Code
+/plugin marketplace add ismaeil-shajar/resource-governor      # inside Claude Code (GitHub)
 /plugin install governor@resource-governor
 ```
 
