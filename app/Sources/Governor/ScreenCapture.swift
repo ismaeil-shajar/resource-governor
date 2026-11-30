@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import GovernorCore
 
-/// `Governor --capture <dir>`: launches with the demo data, walks through the main screens, the ⌃⌥G palette and the
+/// `Governor --capture <dir>`: launches with the demo data, walks through the main screens, the ⌃⌥G palette, the ⌃⌥R rewrite panel and the
 /// menu-bar popover, saves each as a PNG, then quits. Used for the README screenshots (docs/screenshots).
 /// The app draws its own windows into images, so no Screen Recording permission is needed.
 @MainActor
@@ -35,6 +35,14 @@ enum ScreenCapture {
             try? await Task.sleep(for: .seconds(1.5))
             if let panel = NSApp.windows.first(where: { $0 is NSPanel && $0.isVisible }) { save(panel, dir.appendingPathComponent("palette.png")) }
             PaletteController.shared.close()
+            // Rewrite with Claude (⌃⌥R) with a finished rewrite.
+            RewriteController.shared.showDemo(
+                text: "hey team, i think we should of moved the release to thursday cause the tests was failing alot yesterday and nobody had time to look in to it",
+                result: "Hi team, I suggest we move the release to Thursday. The tests failed repeatedly yesterday, and no one had time to investigate.",
+                style: .formal, sourceName: "Slack")
+            try? await Task.sleep(for: .seconds(1.5))
+            if let panel = NSApp.windows.first(where: { $0 is NSPanel && $0.isVisible }) { save(panel, dir.appendingPathComponent("rewrite.png")) }
+            RewriteController.shared.close()
             // Menu-bar popover, drawn in a plain window (the real one only opens from a click).
             let popover = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 360, height: 640), styleMask: [.borderless], backing: .buffered, defer: false)
             popover.contentView = NSHostingView(rootView: MenuBarPopover(store: store).frame(width: 360).fixedSize(horizontal: false, vertical: true)

@@ -10,20 +10,10 @@ final class PaletteController: NSObject, NSWindowDelegate {
     static let shared = PaletteController()
     private var panel: NSPanel?
     private var store: Store?
-    private var hotKey: EventHotKeyRef?
-    nonisolated(unsafe) private static var onHotKey: (@Sendable () -> Void)?
-
     /// Registers ⌃⌥G (Carbon hot keys need no Accessibility permission).
     func install(store: Store) {
         self.store = store
-        PaletteController.onHotKey = { Task { @MainActor in PaletteController.shared.toggle() } }
-        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-            PaletteController.onHotKey?()
-            return noErr
-        }, 1, &spec, nil, nil)
-        let id = EventHotKeyID(signature: OSType(0x474F_5652), id: 1)   // 'GOVR'
-        RegisterEventHotKey(UInt32(kVK_ANSI_G), UInt32(controlKey | optionKey), id, GetApplicationEventTarget(), 0, &hotKey)
+        HotKeys.register(id: 1, keyCode: kVK_ANSI_G, modifiers: controlKey | optionKey) { PaletteController.shared.toggle() }
     }
 
     func toggle() {

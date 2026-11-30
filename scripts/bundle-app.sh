@@ -27,9 +27,73 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>1</string>
   <key>LSUIElement</key><true/>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <!-- Right-click → Services → Rewrite with Claude (app/Sources/Governor/Rewrite.swift) -->
+  <key>NSServices</key>
+  <array>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude…</string></dict>
+      <key>NSMessage</key><string>rewriteWithPanel</string>
+      <key>NSUserData</key><string>panel</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude: Casual</string></dict>
+      <key>NSMessage</key><string>rewriteText</string>
+      <key>NSUserData</key><string>casual</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSReturnTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude: Formal</string></dict>
+      <key>NSMessage</key><string>rewriteText</string>
+      <key>NSUserData</key><string>formal</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSReturnTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude: Concise</string></dict>
+      <key>NSMessage</key><string>rewriteText</string>
+      <key>NSUserData</key><string>concise</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSReturnTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude: Friendly</string></dict>
+      <key>NSMessage</key><string>rewriteText</string>
+      <key>NSUserData</key><string>friendly</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSReturnTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>Rewrite with Claude: Direct</string></dict>
+      <key>NSMessage</key><string>rewriteText</string>
+      <key>NSUserData</key><string>direct</string>
+      <key>NSPortName</key><string>Governor</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSReturnTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+      <key>NSTimeout</key><string>60000</string>
+    </dict>
+  </array>
   <key>NSAppleEventsUsageDescription</key><string>Governor brings the Terminal or iTerm tab that runs a server to the front.</string>
 </dict>
 </plist>
 PLIST
 codesign -s - --force --deep "$APP" >/dev/null
+/System/Library/CoreServices/pbs -update 2>/dev/null || true   # refresh the Services menu
 echo "built $APP"

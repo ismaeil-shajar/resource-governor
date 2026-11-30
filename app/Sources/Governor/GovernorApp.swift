@@ -16,6 +16,7 @@ struct GovernorApp: App {
         if !demo { notifier.start() }
         if let dir = ScreenCapture.outputDir { ScreenCapture.run(store: store, into: dir) }
         PaletteController.shared.install(store: store)
+        if !demo { DispatchQueue.main.async { RewriteController.shared.install() } }   // ⌃⌥R + Services; NSApp is ready after init
         DockPolicy.start()
         _store = State(initialValue: store)
         _notifier = State(initialValue: notifier)

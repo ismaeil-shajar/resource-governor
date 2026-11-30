@@ -37,6 +37,7 @@ running, where it came from and what it costs** — so you can stop, sleep, quit
 | **Servers & ports** | Everything listening on a port, grouped — dev servers, test containers, Docker, apps — with repo, branch and the window it runs in. Stop, suspend/resume, force kill, restart containers, **clean up abandoned servers**. |
 | **Disk** | Stale `node_modules`, venvs and build folders per project, tool caches (npm, pnpm, uv, Xcode, Docker), old Node versions, Claude transcripts — with “last used”. Move to Trash or clear with the tool's own command. |
 | **Apps & browser tabs** | Top apps by memory and CPU with **Quit / Force Quit**. Browser tabs per site with favicons — focus, reload, sleep, close (Firefox and Brave add-on). |
+| **Rewrite with Claude** | Select text in **any app**, press <kbd>⌃⌥R</kbd>: Claude Haiku rewrites it — Casual, Formal, Concise, Friendly or Direct — fixing spelling and grammar, keeping your meaning and language. <kbd>↩</kbd> replaces the selection, <kbd>⇧⌘C</kbd> copies. Also in right-click → **Services**. Uses your own Claude Code sign-in. |
 | **Command palette** | <kbd>⌃⌥G</kbd> from anywhere: type a port, app, repo, branch or tab title and press ↩. |
 | **`gov` CLI** | Everything from a terminal — and usable by agents themselves. |
 
@@ -49,6 +50,9 @@ running, where it came from and what it costs** — so you can stop, sleep, quit
   <tr>
     <td width="62%"><img src="docs/screenshots/palette.png" alt="Command palette"><br><sub><b>⌃⌥G</b> — the command palette, from anywhere</sub></td>
     <td width="38%" align="center"><img src="docs/screenshots/menubar.png" width="280" alt="Menu bar"><br><sub><b>Menu bar</b> — the essentials without opening a window</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/screenshots/rewrite.png" width="560" alt="Rewrite with Claude"><br><sub><b>⌃⌥R</b> — Rewrite with Claude: select text in any app, pick a tone, ↩ replaces it</sub></td>
   </tr>
 </table>
 
@@ -152,7 +156,9 @@ gov queue | pause | resume | profiles
 
 ## Privacy & security
 
-- **Nothing leaves your Mac.** No telemetry, no accounts, no network calls except to `127.0.0.1`.
+- **Nothing leaves your Mac.** No telemetry, no accounts, no network calls except to `127.0.0.1`. The one exception
+  is **Rewrite with Claude**, which you trigger yourself: the selected text goes to Claude through your own `claude`
+  CLI sign-in (Haiku, no tools, session not saved). Turn it off in Features.
 - The service listens on loopback only, rejects non-local `Host` headers, and requires a random 256-bit token
   stored in `~/Library/Application Support/ResourceGovernor` with `0600` permissions.
 - The browser add-on has its own key that can only report tabs; it sends tab titles, host names and favicons — never full URLs.

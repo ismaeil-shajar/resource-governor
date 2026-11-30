@@ -1,4 +1,5 @@
 import SwiftUI
+import ApplicationServices
 import GovernorCore
 
 /// Optional parts of Governor.
@@ -20,6 +21,7 @@ struct FeaturesScreen: View {
                 .pickerStyle(.segmented)
                 .onChange(of: appearanceRaw) { _, raw in (AppearanceMode(rawValue: raw) ?? .default).apply() }
             }
+            RewriteSettings()
             if let f = store.features {
                 SwiftUI.Section {
                     toggle("DeskBridge", "Link to your Linux machine: clipboard, links, VS Code, files, terminal and the VPN proxy.",
@@ -52,5 +54,49 @@ struct FeaturesScreen: View {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+/// Rewrite with Claude: on/off, default tone, Accessibility and Claude CLI status. Stored in the app (not the service).
+private struct RewriteSettings: View {
+    @AppStorage(RewriteController.enabledKey) private var enabled = true
+    @AppStorage(RewriteStyle.storageKey) private var styleRaw = RewriteStyle.default.rawValue
+    @State private var trusted = AXIsProcessTrusted()
+    @State private var claude = ClaudeLocator.find()
+
+    var body: some View {
+        SwiftUI.Section {
+            Toggle(isOn: $enabled) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Rewrite with Claude")
+                    Text("Select text in any app, press ⌃⌥R: Claude Haiku rewrites it in a tone; ↩ replaces it, ⇧⌘C copies. Also in right-click → Services.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            .onChange(of: enabled) { _, _ in RewriteController.shared.applyEnabled() }
+            if enabled {
+                Picker("Tone ⌃⌥R starts with", selection: $styleRaw) {
+                    ForEach(RewriteStyle.allCases) { Text($0.label).tag($0.rawValue) }
+                }
+                LabeledContent("Accessibility") {
+                    if trusted {
+                        Label("Allowed", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.green)
+                    } else {
+                        Button("Allow…") { RewriteAccess.request() }
+                    }
+                }
+                LabeledContent("Claude Code CLI") {
+                    if let claude {
+                        Text(claude).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+                    } else {
+                        Text("Not found — install Claude Code and sign in with `claude`").font(.caption).foregroundStyle(Theme.red)
+                    }
+                }
+            }
+        } footer: {
+            Text("Uses your own Claude Code sign-in (claude -p --model haiku, no tools, nothing saved). Accessibility lets ⌃⌥R copy the selection and paste the result; your clipboard is put back afterwards.")
+                .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in trusted = AXIsProcessTrusted() }
     }
 }

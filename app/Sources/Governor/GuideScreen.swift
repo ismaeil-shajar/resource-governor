@@ -204,7 +204,7 @@ struct GuideTopic {
         .init(section: .heavy, what: "Which commands count as heavy and get queued.",
               actions: ["Add your own patterns", "Try a command to see if it would be queued"]),
         .init(section: .history, what: "Memory and swap over the last day, with job starts and finishes.", actions: ["See what caused a slowdown"]),
-        .init(section: .features, what: "Optional parts: DeskBridge, Kiri, browser tabs, test databases, appearance.", actions: ["Turn features on or off"]),
+        .init(section: .features, what: "Optional parts: Rewrite with Claude (⌃⌥R), DeskBridge, Kiri, browser tabs, test databases, appearance.", actions: ["Turn features on or off", "Rewrite selected text in any app with ⌃⌥R"]),
     ]
 }
 
