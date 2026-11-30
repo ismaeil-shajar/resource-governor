@@ -16,10 +16,7 @@ enum ScreenCapture {
     }
 
     /// Screens in README order: (file name, sidebar section).
-    static let screens: [(String, Section)] = [
-        ("overview", .overview), ("workspaces", .workspaces), ("sessions", .sessions), ("servers", .servers),
-        ("disk", .disk), ("apps", .apps), ("queue", .queue), ("guide", .guide),
-    ]
+    static let screens: [(String, Section)] = [("overview", .overview), ("sessions", .sessions)]
 
     static func run(store: Store, into dir: URL) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

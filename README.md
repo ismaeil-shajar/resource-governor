@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/workspaces.png" width="900" alt="Workspaces: every git worktree with its Claude sessions, servers, containers, tests, memory and disk">
+  <img src="docs/screenshots/overview.png" width="900" alt="Overview: memory pressure, where the RAM goes, the queue and the top processes">
 </p>
 
 ---
@@ -44,20 +44,11 @@ running, where it came from and what it costs** — so you can stop, sleep, quit
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/sessions.png" alt="Sessions"><br><sub><b>Sessions</b> — every Claude Code session by app and repo: context %, subagents, cost, plan limits, /compact hints</sub></td>
-    <td width="50%"><img src="docs/screenshots/servers.png" alt="Servers"><br><sub><b>Servers</b> — what listens on which port, with repo, branch and the window it runs in</sub></td>
+    <td colspan="2"><img src="docs/screenshots/sessions.png" alt="Sessions"><br><sub><b>Sessions</b> — every Claude Code session by app and repo: context %, subagents, cost, plan limits and /compact hints</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/overview.png" alt="Overview"><br><sub><b>Overview</b> — memory pressure, where the RAM goes, the queue</sub></td>
-    <td><img src="docs/screenshots/disk.png" alt="Disk"><br><sub><b>Disk</b> — stale dependency folders, tool caches, old Node versions, Claude transcripts</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/apps.png" alt="Apps"><br><sub><b>Apps</b> — top apps with Quit / Force Quit, browser tabs per site</sub></td>
-    <td><img src="docs/screenshots/queue.png" alt="Queue"><br><sub><b>Queue</b> — heavy commands waiting for memory</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/palette.png" alt="Command palette"><br><sub><b>⌃⌥G</b> — the command palette, from anywhere</sub></td>
-    <td align="center"><img src="docs/screenshots/menubar.png" width="300" alt="Menu bar"><br><sub><b>Menu bar</b> — the essentials without opening a window</sub></td>
+    <td width="62%"><img src="docs/screenshots/palette.png" alt="Command palette"><br><sub><b>⌃⌥G</b> — the command palette, from anywhere</sub></td>
+    <td width="38%" align="center"><img src="docs/screenshots/menubar.png" width="280" alt="Menu bar"><br><sub><b>Menu bar</b> — the essentials without opening a window</sub></td>
   </tr>
 </table>
 
